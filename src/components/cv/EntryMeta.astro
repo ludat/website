@@ -1,4 +1,11 @@
 ---
+/*
+ * Entry header: the title (passed as children, usually a markdown `###`)
+ * with role, date and location laid out around it:
+ *
+ *   Title ........ date
+ *   Role ..... location
+ */
 interface Props {
   role?: string;
   date: string;
@@ -9,40 +16,39 @@ const { role, date, location } = Astro.props;
 ---
 
 <div class="entry-meta">
+  <slot />
+  <span class="entry-date">{date}</span>
   {role && <span class="entry-role">{role}</span>}
-  <div class="entry-right">
-    <span class="entry-date">{date}</span>
-    {location && <span class="entry-loc">{location}</span>}
-  </div>
+  {location && <span class="entry-loc">{location}</span>}
 </div>
 
 <style>
   .entry-meta {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 16px;
-    margin-top: 4px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      'title date'
+      'role  loc';
+    align-items: baseline;
+    column-gap: 16px;
+    row-gap: 4px;
     margin-bottom: 12px;
   }
 
+  .entry-meta > :global(h3) {
+    grid-area: title;
+  }
+
   .entry-role {
+    grid-area: role;
     font-size: var(--cv-fs-role);
     font-weight: 500;
     color: var(--cv-text-muted);
   }
 
-  .entry-right {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-    gap: 2px;
-    flex-shrink: 0;
-    /* Stays right-aligned even when there's no role to push against */
-    margin-left: auto;
-  }
-
   .entry-date {
+    grid-area: date;
+    justify-self: end;
     font-family: 'Space Mono', ui-monospace, monospace;
     font-size: var(--cv-fs-meta);
     color: var(--cv-accent);
@@ -50,6 +56,8 @@ const { role, date, location } = Astro.props;
   }
 
   .entry-loc {
+    grid-area: loc;
+    justify-self: end;
     font-family: 'Space Mono', ui-monospace, monospace;
     font-size: var(--cv-fs-meta);
     color: var(--cv-text-faint);
@@ -58,13 +66,17 @@ const { role, date, location } = Astro.props;
 
   @media (max-width: 800px) {
     .entry-meta {
-      flex-direction: column;
-      gap: 4px;
+      grid-template-columns: 1fr;
+      grid-template-areas:
+        'title'
+        'role'
+        'date'
+        'loc';
     }
 
-    .entry-right {
-      align-items: flex-start;
-      margin-left: 0;
+    .entry-date,
+    .entry-loc {
+      justify-self: start;
     }
   }
 </style>

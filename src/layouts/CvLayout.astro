@@ -348,12 +348,19 @@ const navLabel = lang === 'es' ? 'En esta página' : 'On this page';
     font-weight: 600;
     letter-spacing: -0.02em;
     color: var(--site-text);
-    padding-top: 28px;
-    margin-bottom: 0;
+    margin: 0;
   }
 
-  .cv-content :global(h2 + h3) {
+  /* Entry headers (EntryMeta), with a divider between entries */
+  .cv-content :global(.entry-meta) {
+    padding-top: 28px;
+    border-top: 1px solid var(--site-border);
+  }
+
+  /* ...except the first entry of each section */
+  .cv-content :global(h2 + .entry-meta) {
     padding-top: 0;
+    border-top: none;
   }
 
   .cv-content :global(h3 a) {
@@ -427,15 +434,6 @@ const navLabel = lang === 'es' ? 'En esta página' : 'On this page';
   .cv-content :global(li a:hover) {
     color: var(--site-accent);
     border-bottom-color: var(--site-accent-dim);
-  }
-
-  /* Entry dividers — between entries within a section, not on the first */
-  .cv-content :global(h3 ~ h3) {
-    border-top: 1px solid var(--site-border);
-  }
-
-  .cv-content :global(h2 + h3) {
-    border-top: none;
   }
 
   /* Hide Languages section (it's in the sidebar now) */
